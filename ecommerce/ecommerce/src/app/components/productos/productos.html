@@ -1,1 +1,112 @@
-<p>productos works!</p>
+<div class="productos-container">
+
+  <div class="page-header">
+    <h1>Productos</h1>
+
+    @if (isAdmin()) {
+      <mat-expansion-panel class="admin-panel">
+        <mat-expansion-panel-header>
+          <mat-panel-title>
+            <mat-icon>add_box</mat-icon>
+            Agregar nuevo producto
+          </mat-panel-title>
+        </mat-expansion-panel-header>
+
+        <form [formGroup]="newProductForm" (ngSubmit)="createProduct()" class="product-form">
+          <mat-form-field appearance="outline">
+            <mat-label>Nombre</mat-label>
+            <input matInput formControlName="name" />
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Precio</mat-label>
+            <input matInput type="number" formControlName="price" min="0" />
+            <span matTextPrefix>$&nbsp;</span>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Stock</mat-label>
+            <input matInput type="number" formControlName="stock" min="0" />
+          </mat-form-field>
+
+          <button
+            mat-flat-button
+            color="primary"
+            type="submit"
+            [disabled]="newProductForm.invalid || creatingProduct()"
+          >
+            @if (creatingProduct()) {
+              <mat-spinner diameter="20"></mat-spinner>
+            } @else {
+              <ng-container>
+                <mat-icon>save</mat-icon> Guardar
+              </ng-container>
+            }
+          </button>
+        </form>
+      </mat-expansion-panel>
+    }
+  </div>
+
+  <mat-divider></mat-divider>
+
+  <!-- LOADING -->
+  @if (loading()) {
+    <div class="state-container">
+      <mat-spinner></mat-spinner>
+      <p>Cargando productos…</p>
+    </div>
+
+  <!-- ERROR -->
+  } @else if (error()) {
+    <div class="state-container">
+      <mat-icon class="state-icon">error_outline</mat-icon>
+      <p>{{ error() }}</p>
+    </div>
+
+  <!-- EMPTY -->
+  } @else if (products().length === 0) {
+    <div class="state-container">
+      <mat-icon class="state-icon">inventory_2</mat-icon>
+      <p>No hay productos disponibles todavía.</p>
+    </div>
+
+  <!-- GRID -->
+  } @else {
+    <div class="products-grid">
+      @for (product of products(); track product.id) {
+        <mat-card class="product-card" appearance="outlined">
+          <mat-card-header>
+            <mat-card-title>{{ product.name }}</mat-card-title>
+          </mat-card-header>
+
+          <mat-card-content>
+            <p class="price">$ {{ product.price | number:'1.0-2' }}</p>
+            <span class="stock-badge" [class.out-of-stock]="product.stock === 0">
+              <mat-icon>{{ product.stock > 0 ? 'check_circle' : 'cancel' }}</mat-icon>
+              {{ product.stock > 0 ? 'Stock: ' + product.stock : 'Sin stock' }}
+            </span>
+          </mat-card-content>
+
+          <mat-card-actions align="end">
+            <button
+              mat-flat-button
+              color="primary"
+              (click)="addToCart(product)"
+              [disabled]="product.stock === 0 || addingToCart() === product.id"
+            >
+              @if (addingToCart() === product.id) {
+                <mat-spinner diameter="18"></mat-spinner>
+              } @else {
+                <ng-container>
+                  <mat-icon>add_shopping_cart</mat-icon>
+                  Agregar
+                </ng-container>
+              }
+            </button>
+          </mat-card-actions>
+        </mat-card>
+      }
+    </div>
+  }
+</div>

@@ -1,0 +1,7 @@
+.footer {
+  text-align: center;
+  padding: 20px 16px;
+  border-top: 1px solid var(--mat-sys-outline-variant);
+  font-size: 0.85rem;
+  opacity: 0.65;
+}

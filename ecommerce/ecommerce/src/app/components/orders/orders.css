@@ -1,0 +1,90 @@
+.orders-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 32px 16px;
+}
+
+.orders-container h1 {
+  margin: 0 0 28px;
+  font-size: 2rem;
+}
+
+.orders-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.order-card mat-card-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.status-chip {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-left: auto;
+}
+
+.status-PENDING_PAYMENT {
+  background: #fff3e0;
+  color: #e65100;
+}
+
+.status-PAID {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.status-CANCELLED {
+  background: #fce4ec;
+  color: #c62828;
+}
+
+.items-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.order-item {
+  display: flex;
+  align-items: center;
+  padding: 10px 0;
+  gap: 12px;
+}
+
+.item-name {
+  flex: 1;
+}
+
+.item-qty {
+  color: var(--mat-sys-on-surface-variant);
+  min-width: 32px;
+  text-align: center;
+}
+
+.item-subtotal {
+  font-weight: 600;
+  min-width: 90px;
+  text-align: right;
+}
+
+.state-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 64px 0;
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.state-icon {
+  font-size: 64px;
+  width: 64px;
+  height: 64px;
+}

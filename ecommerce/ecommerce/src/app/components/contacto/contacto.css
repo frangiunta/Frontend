@@ -1,0 +1,26 @@
+.contacto-container {
+  max-width: 520px;
+  margin: 48px auto;
+  padding: 0 16px;
+}
+
+.contacto-container h1 {
+  margin: 0 0 24px;
+  font-size: 2rem;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--mat-sys-outline-variant);
+}
+
+.contact-item:last-child {
+  border-bottom: none;
+}
+
+.contact-item mat-icon {
+  color: var(--mat-sys-primary);
+}

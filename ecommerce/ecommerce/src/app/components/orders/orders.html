@@ -1,0 +1,72 @@
+<div class="orders-container">
+  <h1>Mis Órdenes</h1>
+
+  @if (loading()) {
+    <div class="state-container">
+      <mat-spinner></mat-spinner>
+      <p>Cargando órdenes…</p>
+    </div>
+
+  } @else if (error()) {
+    <div class="state-container">
+      <mat-icon class="state-icon">error_outline</mat-icon>
+      <p>{{ error() }}</p>
+    </div>
+
+  } @else if (orders().length === 0) {
+    <div class="state-container">
+      <mat-icon class="state-icon">receipt_long</mat-icon>
+      <p>Todavía no tenés órdenes</p>
+    </div>
+
+  } @else {
+    <div class="orders-list">
+      @for (order of orders(); track order.id) {
+        <mat-card appearance="outlined" class="order-card">
+
+          <mat-card-header>
+            <mat-card-title>Orden #{{ order.id }}</mat-card-title>
+            <mat-card-subtitle>{{ order.createdAt | date:'dd/MM/yyyy HH:mm' }}</mat-card-subtitle>
+            <span class="status-chip" [class]="'status-' + order.status">
+              {{ statusLabel(order.status) }}
+            </span>
+          </mat-card-header>
+
+          <mat-card-content>
+            <mat-expansion-panel>
+              <mat-expansion-panel-header>
+                <mat-panel-title>
+                  <mat-icon>shopping_bag</mat-icon>
+                  {{ order.items.length }} producto{{ order.items.length !== 1 ? 's' : '' }}
+                </mat-panel-title>
+                <mat-panel-description>
+                  Total: $ {{ order.totalAmount | number:'1.0-2' }}
+                </mat-panel-description>
+              </mat-expansion-panel-header>
+
+              <div class="items-list">
+                @for (item of order.items; track item.productId) {
+                  <div class="order-item">
+                    <span class="item-name">{{ item.productName }}</span>
+                    <span class="item-qty">×{{ item.quantity }}</span>
+                    <span class="item-subtotal">$ {{ item.subtotal | number:'1.0-2' }}</span>
+                  </div>
+                  <mat-divider></mat-divider>
+                }
+              </div>
+            </mat-expansion-panel>
+          </mat-card-content>
+
+          @if (order.status === 'PENDING_PAYMENT' && order.checkoutUrl) {
+            <mat-card-actions>
+              <button mat-flat-button color="accent" (click)="openCheckout(order.checkoutUrl)">
+                <mat-icon>payment</mat-icon>
+                Completar pago
+              </button>
+            </mat-card-actions>
+          }
+        </mat-card>
+      }
+    </div>
+  }
+</div>
