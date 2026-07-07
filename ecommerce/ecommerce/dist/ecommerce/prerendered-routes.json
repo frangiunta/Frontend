@@ -1,0 +1,11 @@
+{
+  "routes": {
+    "/": {},
+    "/carrito": {},
+    "/contacto": {},
+    "/home": {},
+    "/login": {},
+    "/ordenes": {},
+    "/productos": {}
+  }
+}
