@@ -2,5 +2,5 @@
 // Ejemplo: 'https://api.tu-dominio.com/api/v1'
 export const environment = {
   production: true,
-  apiUrl: 'https://REEMPLAZAR_CON_URL_DE_PRODUCCION/api/v1',
+  apiUrl: 'https://ecommerce-backend-1-ygg7.onrender.com/api/v1',
 };

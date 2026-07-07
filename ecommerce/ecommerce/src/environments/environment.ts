@@ -1,4 +1,4 @@
 export const environment = {
   production: false,
-  apiUrl: '/api/v1',
+  apiUrl: 'https://ecommerce-backend-1-ygg7.onrender.com/api/v1',
 };
