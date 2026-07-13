@@ -1,5 +1,7 @@
 import { Component, inject, signal, OnInit } from '@angular/core';
+import { MatDialogModule } from '@angular/material/dialog';
 import { DecimalPipe } from '@angular/common';
+import { Router } from '@angular/router';
 import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
@@ -16,7 +18,6 @@ import { CartService } from '../../core/services/cart.service';
 import { AuthService } from '../../core/services/auth.service';
 import { Product } from '../../core/models/product.model';
 import { ProductEditDialogComponent } from './product-edit-dialog.component';
-import { ConfirmDialogComponent } from '../../core/services/confirm-dialog.component';
 
 @Component({
   selector: 'app-productos',
@@ -32,7 +33,7 @@ import { ConfirmDialogComponent } from '../../core/services/confirm-dialog.compo
     MatProgressSpinnerModule,
     MatExpansionModule,
     MatDividerModule,
-    ConfirmDialogComponent,
+    MatDialogModule,
   ],
   templateUrl: './productos.html',
   styleUrl: './productos.css',
@@ -44,8 +45,10 @@ export class Productos implements OnInit {
   private readonly snackBar = inject(MatSnackBar);
   private readonly fb = inject(FormBuilder);
   private readonly dialog = inject(MatDialog);
+  private readonly router = inject(Router);
 
   readonly isAdmin = this.auth.isAdmin;
+  readonly isLoggedIn = this.auth.isLoggedIn;
 
   readonly products = signal<Product[]>([]);
   readonly loading = signal(true);
@@ -81,6 +84,11 @@ export class Productos implements OnInit {
   }
 
   addToCart(product: Product): void {
+    if (!this.isLoggedIn()) {
+      this.router.navigate(['/login']);
+      return;
+    }
+
     this.addingToCart.set(product.id);
     this.cartService.addItem({ productId: product.id, quantity: 1 }).subscribe({
       next: () => {
@@ -147,30 +155,19 @@ export class Productos implements OnInit {
   }
 
   deleteProduct(product: Product): void {
-    const dialogRef = this.dialog.open(ConfirmDialogComponent, {
-      data: {
-        title: 'Confirmar Eliminación',
-        message: `¿Estás seguro de que quieres eliminar el producto "${product.name}"?`,
+    this.deletingProduct.set(product.id);
+    this.productService.delete(product.id).subscribe({
+      next: () => {
+        this.products.update((list) => list.filter((p) => p.id !== product.id));
+        this.snackBar.open(`Producto "${product.name}" eliminado`, 'OK', {
+          duration: 2500,
+        });
+        this.deletingProduct.set(null);
       },
-    });
-
-    dialogRef.afterClosed().subscribe((result) => {
-      if (!result) return;
-
-      this.deletingProduct.set(product.id);
-      this.productService.delete(product.id).subscribe({
-        next: () => {
-          this.products.update((list) => list.filter((p) => p.id !== product.id));
-          this.snackBar.open(`Producto "${product.name}" eliminado`, 'OK', {
-            duration: 2500,
-          });
-          this.deletingProduct.set(null);
-        },
-        error: () => {
-          this.snackBar.open('Error al eliminar el producto', 'OK', { duration: 3000 });
-          this.deletingProduct.set(null);
-        },
-      });
+      error: () => {
+        this.snackBar.open('Error al eliminar el producto', 'OK', { duration: 3000 });
+        this.deletingProduct.set(null);
+      },
     });
   }
 }

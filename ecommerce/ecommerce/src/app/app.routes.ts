@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { Home } from './components/home/home';
+import { HomeComponent } from './components/home/home';
 import { Login } from './components/login/login';
 import { Productos } from './components/productos/productos';
 import { Cart } from './components/cart/cart';
@@ -9,7 +9,7 @@ import { authGuard } from './core/guards/auth.guard';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'home', pathMatch: 'full' },
-  { path: 'home', component: Home },
+  { path: 'home', component: HomeComponent },
   { path: 'login', component: Login },
   { path: 'productos', component: Productos, canActivate: [authGuard] },
   { path: 'carrito', component: Cart, canActivate: [authGuard] },

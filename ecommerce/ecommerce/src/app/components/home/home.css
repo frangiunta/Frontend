@@ -1,44 +1,98 @@
-.hero {
-  min-height: calc(100vh - 128px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 32px 16px;
-}
-
-.hero-content {
+.home-container {
   display: flex;
   flex-direction: column;
+  justify-content: center;
   align-items: center;
-  gap: 16px;
-  max-width: 560px;
+  text-align: center;
+  padding: 48px 16px;
+  gap: 64px;
 }
 
-.hero-icon {
-  font-size: 80px;
-  width: 80px;
-  height: 80px;
+.hero-section h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.hero-section p {
+  font-size: 1.2rem;
+  color: var(--mat-sys-on-surface-variant);
+  margin-bottom: 32px;
+}
+
+.actions {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+}
+
+.featured-section {
+  width: 100%;
+  max-width: 1200px;
+}
+
+.featured-section h2 {
+  font-size: 2rem;
+  margin-bottom: 24px;
+  font-weight: 600;
+}
+
+.carousel-container {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+.carousel-track {
+  display: flex;
+  /* (Ancho de tarjeta + margen) * (número de tarjetas duplicadas) */
+  width: calc(250px * 8);
+  animation: scroll 25s linear infinite;
+}
+
+.carousel-container:hover .carousel-track {
+  animation-play-state: paused;
+}
+
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    /* Mover por el ancho del set original de tarjetas */
+    transform: translateX(calc(-250px * 4));
+  }
+}
+
+.product-card {
+  width: 230px; /* Ancho fijo para las tarjetas */
+  flex-shrink: 0;
+  margin: 0 10px; /* Reemplaza el 'gap' */
+  cursor: pointer;
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.product-image {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.price {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 12px 0 8px;
   color: var(--mat-sys-primary);
 }
 
-.hero-title {
-  font-size: clamp(2rem, 5vw, 3.5rem);
-  font-weight: 700;
-  margin: 0;
-  line-height: 1.1;
-}
-
-.hero-subtitle {
-  font-size: 1.1rem;
-  margin: 0;
-  opacity: 0.7;
-  line-height: 1.6;
-}
-
-.cta-btn {
-  margin-top: 8px;
-  height: 52px;
-  font-size: 1rem;
-  padding: 0 36px;
+.state-container {
+  display: flex;
+  justify-content: center;
+  padding: 48px 0;
 }

@@ -117,15 +117,22 @@
                 } @else { <span><mat-icon>delete</mat-icon> Eliminar</span> }
               </button>
             } @else {
-              <button
-                mat-flat-button
-                color="primary"
-                (click)="addToCart(product)"
-                [disabled]="product.stock === 0 || addingToCart() === product.id"
-              >
-                @if (addingToCart() === product.id) { <mat-spinner diameter="18"></mat-spinner> }
-                @else { <span><mat-icon>add_shopping_cart</mat-icon> Agregar</span> }
-              </button>
+              @if (isLoggedIn()) {
+                <button
+                  mat-flat-button
+                  color="primary"
+                  (click)="addToCart(product)"
+                  [disabled]="product.stock === 0 || addingToCart() === product.id"
+                >
+                  @if (addingToCart() === product.id) { <mat-spinner diameter="18"></mat-spinner> }
+                  @else { <span><mat-icon>add_shopping_cart</mat-icon> Agregar</span> }
+                </button>
+              } @else {
+                <button mat-stroked-button color="primary" routerLink="/login">
+                  <mat-icon>login</mat-icon>
+                  Ingresar para comprar
+                </button>
+              }
             }
           </mat-card-actions>
         </mat-card>
