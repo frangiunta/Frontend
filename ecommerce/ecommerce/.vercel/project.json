@@ -1,0 +1,16 @@
+{
+  "projectId": "prj_656iWl0OkocRDELp7k2wyZkf9Me7",
+  "orgId": "team_4xNrZhhRXLNpL5e3AT4qhFIG",
+  "projectName": "ecommerce",
+  "settings": {
+    "createdAt": 1783400177259,
+    "framework": "angular",
+    "devCommand": null,
+    "installCommand": null,
+    "buildCommand": null,
+    "outputDirectory": null,
+    "rootDirectory": null,
+    "directoryListing": false,
+    "nodeVersion": "24.x"
+  }
+}

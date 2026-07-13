@@ -29,6 +29,11 @@
             <input matInput type="number" formControlName="stock" min="0" />
           </mat-form-field>
 
+          <mat-form-field appearance="outline">
+            <mat-label>URL de la Imagen</mat-label>
+            <input matInput formControlName="imageUrl" placeholder="https://ejemplo.com/imagen.png" />
+          </mat-form-field>
+
           <button
             mat-flat-button
             color="primary"
@@ -76,6 +81,7 @@
     <div class="products-grid">
       @for (product of products(); track product.id) {
         <mat-card class="product-card" appearance="outlined">
+          <img mat-card-image [src]="product.imageUrl" [alt]="product.name" class="product-image">
           <mat-card-header>
             <mat-card-title>{{ product.name }}</mat-card-title>
           </mat-card-header>
@@ -89,21 +95,38 @@
           </mat-card-content>
 
           <mat-card-actions align="end">
-            <button
-              mat-flat-button
-              color="primary"
-              (click)="addToCart(product)"
-              [disabled]="product.stock === 0 || addingToCart() === product.id"
-            >
-              @if (addingToCart() === product.id) {
-                <mat-spinner diameter="18"></mat-spinner>
-              } @else {
-                <ng-container>
-                  <mat-icon>add_shopping_cart</mat-icon>
-                  Agregar
-                </ng-container>
-              }
-            </button>
+            @if (isAdmin()) {
+              <button
+                mat-stroked-button
+                color="accent"
+                (click)="editProduct(product)"
+                [disabled]="updatingProduct() === product.id || deletingProduct() === product.id"
+              >
+                @if (updatingProduct() === product.id) {
+                  <mat-spinner diameter="18"></mat-spinner>
+                } @else { <span><mat-icon>edit</mat-icon> Editar</span> }
+              </button>
+              <button
+                mat-stroked-button
+                color="warn"
+                (click)="deleteProduct(product)"
+                [disabled]="deletingProduct() === product.id || updatingProduct() === product.id"
+              >
+                @if (deletingProduct() === product.id) {
+                  <mat-spinner diameter="18"></mat-spinner>
+                } @else { <span><mat-icon>delete</mat-icon> Eliminar</span> }
+              </button>
+            } @else {
+              <button
+                mat-flat-button
+                color="primary"
+                (click)="addToCart(product)"
+                [disabled]="product.stock === 0 || addingToCart() === product.id"
+              >
+                @if (addingToCart() === product.id) { <mat-spinner diameter="18"></mat-spinner> }
+                @else { <span><mat-icon>add_shopping_cart</mat-icon> Agregar</span> }
+              </button>
+            }
           </mat-card-actions>
         </mat-card>
       }

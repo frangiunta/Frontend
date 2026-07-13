@@ -3,10 +3,12 @@ export interface Product {
   name: string;
   price: number;
   stock: number;
+  imageUrl: string;
 }
 
 export interface CreateProductRequest {
   name: string;
   price: number;
   stock: number;
+  imageUrl: string;
 }

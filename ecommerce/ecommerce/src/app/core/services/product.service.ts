@@ -1,19 +1,32 @@
-import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
+import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
-import { Product, CreateProductRequest } from '../models/product.model';
+import {
+  CreateProductRequest,
+  Product,
+} from '../models/product.model';
 
-@Injectable({ providedIn: 'root' })
+@Injectable({
+  providedIn: 'root',
+})
 export class ProductService {
   private readonly http = inject(HttpClient);
-  private readonly baseUrl = `${environment.apiUrl}/products`;
+  private readonly apiUrl = `${environment.apiUrl}/products`;
 
   getAll(): Observable<Product[]> {
-    return this.http.get<Product[]>(this.baseUrl);
+    return this.http.get<Product[]>(this.apiUrl);
   }
 
-  create(product: CreateProductRequest): Observable<Product> {
-    return this.http.post<Product>(this.baseUrl, product);
+  create(payload: CreateProductRequest): Observable<Product> {
+    return this.http.post<Product>(this.apiUrl, payload);
+  }
+
+  update(id: number, payload: Partial<CreateProductRequest>): Observable<Product> {
+    return this.http.put<Product>(`${this.apiUrl}/${id}`, payload);
+  }
+
+  delete(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.apiUrl}/${id}`);
   }
 }

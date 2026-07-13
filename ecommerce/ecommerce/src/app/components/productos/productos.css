@@ -79,3 +79,8 @@
   width: 56px;
   height: 56px;
 }
+
+.product-image {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
