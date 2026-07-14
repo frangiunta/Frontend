@@ -681,10 +681,180 @@ export default `<!DOCTYPE html><html lang="en" data-beasties-container><head>
     --mat-focus-indicator-display: block;
   }
 }
-</style><style ng-app-id="ng">.hero[_ngcontent-ng-c2598047589]{min-height:calc(100vh - 128px);display:flex;align-items:center;justify-content:center;text-align:center;padding:32px 16px}.hero-content[_ngcontent-ng-c2598047589]{display:flex;flex-direction:column;align-items:center;gap:16px;max-width:560px}.hero-icon[_ngcontent-ng-c2598047589]{font-size:80px;width:80px;height:80px;color:var(--mat-sys-primary)}.hero-title[_ngcontent-ng-c2598047589]{font-size:clamp(2rem,5vw,3.5rem);font-weight:700;margin:0;line-height:1.1}.hero-subtitle[_ngcontent-ng-c2598047589]{font-size:1.1rem;margin:0;opacity:.7;line-height:1.6}.cta-btn[_ngcontent-ng-c2598047589]{margin-top:8px;height:52px;font-size:1rem;padding:0 36px}</style></head>
+</style><style ng-app-id="ng">.home-container[_ngcontent-ng-c328969158]{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:48px 16px;gap:64px}.hero-section[_ngcontent-ng-c328969158]   h1[_ngcontent-ng-c328969158]{font-size:2.5rem;font-weight:700;margin-bottom:16px}.hero-section[_ngcontent-ng-c328969158]   p[_ngcontent-ng-c328969158]{font-size:1.2rem;color:var(--mat-sys-on-surface-variant);margin-bottom:32px}.actions[_ngcontent-ng-c328969158]{display:flex;gap:16px;justify-content:center}.featured-section[_ngcontent-ng-c328969158]{width:100%;max-width:1200px}.featured-section[_ngcontent-ng-c328969158]   h2[_ngcontent-ng-c328969158]{font-size:2rem;margin-bottom:24px;font-weight:600}.carousel-container[_ngcontent-ng-c328969158]{width:100%;overflow:hidden;position:relative;-webkit-mask-image:linear-gradient(to right,transparent,black 10%,black 90%,transparent);mask-image:linear-gradient(to right,transparent,black 10%,black 90%,transparent)}.carousel-track[_ngcontent-ng-c328969158]{display:flex;width:2000px;animation:_ngcontent-ng-c328969158_scroll 25s linear infinite}.carousel-container[_ngcontent-ng-c328969158]:hover   .carousel-track[_ngcontent-ng-c328969158]{animation-play-state:paused}@keyframes _ngcontent-ng-c328969158_scroll{0%{transform:translate(0)}to{transform:translate(-1000px)}}.product-card[_ngcontent-ng-c328969158]{width:230px;flex-shrink:0;margin:0 10px;cursor:pointer;transition:transform .2s ease-in-out,box-shadow .2s ease-in-out}.product-card[_ngcontent-ng-c328969158]:hover{transform:translateY(-4px);box-shadow:0 4px 12px #0000001a}.product-image[_ngcontent-ng-c328969158]{aspect-ratio:16 / 9;object-fit:cover}.price[_ngcontent-ng-c328969158]{font-size:1.5rem;font-weight:700;margin:12px 0 8px;color:var(--mat-sys-primary)}.state-container[_ngcontent-ng-c328969158]{display:flex;justify-content:center;padding:48px 0}</style><style ng-app-id="ng">.mat-mdc-card {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  position: relative;
+  border-style: solid;
+  border-width: 0;
+  background-color: var(--mat-card-elevated-container-color, var(--mat-sys-surface-container-low));
+  border-color: var(--mat-card-elevated-container-color, var(--mat-sys-surface-container-low));
+  border-radius: var(--mat-card-elevated-container-shape, var(--mat-sys-corner-medium));
+  box-shadow: var(--mat-card-elevated-container-elevation, var(--mat-sys-level1));
+}
+.mat-mdc-card::after {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: solid 1px transparent;
+  content: "";
+  display: block;
+  pointer-events: none;
+  box-sizing: border-box;
+  border-radius: var(--mat-card-elevated-container-shape, var(--mat-sys-corner-medium));
+}
+
+.mat-mdc-card-outlined {
+  background-color: var(--mat-card-outlined-container-color, var(--mat-sys-surface));
+  border-radius: var(--mat-card-outlined-container-shape, var(--mat-sys-corner-medium));
+  border-width: var(--mat-card-outlined-outline-width, 1px);
+  border-color: var(--mat-card-outlined-outline-color, var(--mat-sys-outline-variant));
+  box-shadow: var(--mat-card-outlined-container-elevation, var(--mat-sys-level0));
+}
+.mat-mdc-card-outlined::after {
+  border: none;
+}
+
+.mat-mdc-card-filled {
+  background-color: var(--mat-card-filled-container-color, var(--mat-sys-surface-container-highest));
+  border-radius: var(--mat-card-filled-container-shape, var(--mat-sys-corner-medium));
+  box-shadow: var(--mat-card-filled-container-elevation, var(--mat-sys-level0));
+}
+
+.mdc-card__media {
+  position: relative;
+  box-sizing: border-box;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}
+.mdc-card__media::before {
+  display: block;
+  content: "";
+}
+.mdc-card__media:first-child {
+  border-top-left-radius: inherit;
+  border-top-right-radius: inherit;
+}
+.mdc-card__media:last-child {
+  border-bottom-left-radius: inherit;
+  border-bottom-right-radius: inherit;
+}
+
+.mat-mdc-card-actions {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 52px;
+  padding: 8px;
+}
+
+.mat-mdc-card-title {
+  font-family: var(--mat-card-title-text-font, var(--mat-sys-title-large-font));
+  line-height: var(--mat-card-title-text-line-height, var(--mat-sys-title-large-line-height));
+  font-size: var(--mat-card-title-text-size, var(--mat-sys-title-large-size));
+  letter-spacing: var(--mat-card-title-text-tracking, var(--mat-sys-title-large-tracking));
+  font-weight: var(--mat-card-title-text-weight, var(--mat-sys-title-large-weight));
+}
+
+.mat-mdc-card-subtitle {
+  color: var(--mat-card-subtitle-text-color, var(--mat-sys-on-surface));
+  font-family: var(--mat-card-subtitle-text-font, var(--mat-sys-title-medium-font));
+  line-height: var(--mat-card-subtitle-text-line-height, var(--mat-sys-title-medium-line-height));
+  font-size: var(--mat-card-subtitle-text-size, var(--mat-sys-title-medium-size));
+  letter-spacing: var(--mat-card-subtitle-text-tracking, var(--mat-sys-title-medium-tracking));
+  font-weight: var(--mat-card-subtitle-text-weight, var(--mat-sys-title-medium-weight));
+}
+
+.mat-mdc-card-title,
+.mat-mdc-card-subtitle {
+  display: block;
+  margin: 0;
+}
+.mat-mdc-card-avatar ~ .mat-mdc-card-header-text .mat-mdc-card-title,
+.mat-mdc-card-avatar ~ .mat-mdc-card-header-text .mat-mdc-card-subtitle {
+  padding: 16px 16px 0;
+}
+
+.mat-mdc-card-header {
+  display: flex;
+  padding: 16px 16px 0;
+}
+
+.mat-mdc-card-content {
+  display: block;
+  padding: 0 16px;
+}
+.mat-mdc-card-content:first-child {
+  padding-top: 16px;
+}
+.mat-mdc-card-content:last-child {
+  padding-bottom: 16px;
+}
+
+.mat-mdc-card-title-group {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.mat-mdc-card-avatar {
+  height: 40px;
+  width: 40px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-bottom: 16px;
+  object-fit: cover;
+}
+.mat-mdc-card-avatar ~ .mat-mdc-card-header-text .mat-mdc-card-subtitle,
+.mat-mdc-card-avatar ~ .mat-mdc-card-header-text .mat-mdc-card-title {
+  line-height: normal;
+}
+
+.mat-mdc-card-sm-image {
+  width: 80px;
+  height: 80px;
+}
+
+.mat-mdc-card-md-image {
+  width: 112px;
+  height: 112px;
+}
+
+.mat-mdc-card-lg-image {
+  width: 152px;
+  height: 152px;
+}
+
+.mat-mdc-card-xl-image {
+  width: 240px;
+  height: 240px;
+}
+
+.mat-mdc-card-subtitle ~ .mat-mdc-card-title,
+.mat-mdc-card-title ~ .mat-mdc-card-subtitle,
+.mat-mdc-card-header .mat-mdc-card-header-text .mat-mdc-card-title,
+.mat-mdc-card-header .mat-mdc-card-header-text .mat-mdc-card-subtitle,
+.mat-mdc-card-title-group .mat-mdc-card-title,
+.mat-mdc-card-title-group .mat-mdc-card-subtitle {
+  padding-top: 0;
+}
+
+.mat-mdc-card-content > :last-child:not(.mat-mdc-card-footer) {
+  margin-bottom: 0;
+}
+
+.mat-mdc-card-actions-align-end {
+  justify-content: flex-end;
+}
+</style></head>
   <body><!--nghm--><script type="text/javascript" id="ng-event-dispatch-contract">(()=>{function p(t,n,r,o,e,i,f,m){return{eventType:t,event:n,targetElement:r,eic:o,timeStamp:e,eia:i,eirp:f,eiack:m}}function u(t){let n=[],r=e=>{n.push(e)};return{c:t,q:n,et:[],etc:[],d:r,h:e=>{r(p(e.type,e,e.target,t,Date.now()))}}}function s(t,n,r){for(let o=0;o<n.length;o++){let e=n[o];(r?t.etc:t.et).push(e),t.c.addEventListener(e,t.h,r)}}function c(t,n,r,o,e=window){let i=u(t);e._ejsas||(e._ejsas={}),e._ejsas[n]=i,s(i,r),s(i,o,!0)}window.__jsaction_bootstrap=c;})();
 </script><script>window.__jsaction_bootstrap(document.body,"ng",["click"],[]);</script>
-    <app-root ng-version="21.2.17" ngh="4" ng-server-context="ssg"><app-navbar _nghost-ng-c1487668417 ngh="2"><mat-toolbar _ngcontent-ng-c1487668417 color="primary" class="mat-toolbar main-toolbar mat-primary mat-toolbar-single-row" ngh="0"><a _ngcontent-ng-c1487668417 routerlink="/home" class="brand" href="/home" jsaction="click:;"><mat-icon _ngcontent-ng-c1487668417 role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">storefront</mat-icon> Mi Tienda </a><div _ngcontent-ng-c1487668417 class="nav-links"><button _ngcontent-ng-c1487668417 mat-button routerlink="/home" class="mdc-button mat-mdc-button-base mat-mdc-button mat-unthemed _mat-animation-noopable" mat-ripple-loader-uninitialized mat-ripple-loader-class-name="mat-mdc-button-ripple" ngh="1" jsaction="click:;"><span class="mat-mdc-button-persistent-ripple mdc-button__ripple"></span><mat-icon _ngcontent-ng-c1487668417 role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">home</mat-icon><span class="mdc-button__label"> Home </span><span class="mat-focus-indicator"></span><span class="mat-mdc-button-touch-target"></span></button><!----><button _ngcontent-ng-c1487668417 mat-button routerlink="/contacto" class="mdc-button mat-mdc-button-base mat-mdc-button mat-unthemed _mat-animation-noopable" mat-ripple-loader-uninitialized mat-ripple-loader-class-name="mat-mdc-button-ripple" ngh="1" jsaction="click:;"><span class="mat-mdc-button-persistent-ripple mdc-button__ripple"></span><mat-icon _ngcontent-ng-c1487668417 role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">email</mat-icon><span class="mdc-button__label"> Contacto </span><span class="mat-focus-indicator"></span><span class="mat-mdc-button-touch-target"></span></button></div><span _ngcontent-ng-c1487668417 class="spacer"></span><!----><button _ngcontent-ng-c1487668417 mat-raised-button routerlink="/login" class="mdc-button mat-mdc-button-base mdc-button--raised mat-mdc-raised-button mat-unthemed _mat-animation-noopable" mat-ripple-loader-uninitialized mat-ripple-loader-class-name="mat-mdc-button-ripple" ngh="1" jsaction="click:;"><span class="mat-mdc-button-persistent-ripple mdc-button__ripple"></span><mat-icon _ngcontent-ng-c1487668417 role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">login</mat-icon><span class="mdc-button__label"> Ingresar </span><span class="mat-focus-indicator"></span><span class="mat-mdc-button-touch-target"></span></button><!----></mat-toolbar></app-navbar><main><router-outlet></router-outlet><app-home _nghost-ng-c2598047589 ngh="3"><section _ngcontent-ng-c2598047589 class="hero"><div _ngcontent-ng-c2598047589 class="hero-content"><mat-icon _ngcontent-ng-c2598047589 role="img" class="mat-icon notranslate hero-icon material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">storefront</mat-icon><h1 _ngcontent-ng-c2598047589 class="hero-title">Tu tienda en línea</h1><p _ngcontent-ng-c2598047589 class="hero-subtitle"> Encontrá los mejores productos al mejor precio.<br _ngcontent-ng-c2598047589> Comprá fácil y pagá con Mercado Pago. </p><!----><button _ngcontent-ng-c2598047589 mat-flat-button color="primary" routerlink="/login" class="mdc-button mat-mdc-button-base cta-btn mdc-button--unelevated mat-mdc-unelevated-button mat-primary _mat-animation-noopable" mat-ripple-loader-uninitialized mat-ripple-loader-class-name="mat-mdc-button-ripple" ngh="1" jsaction="click:;"><span class="mat-mdc-button-persistent-ripple mdc-button__ripple"></span><mat-icon _ngcontent-ng-c2598047589 role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">login</mat-icon><span class="mdc-button__label"> Comenzar ahora </span><span class="mat-focus-indicator"></span><span class="mat-mdc-button-touch-target"></span></button><!----></div></section></app-home><!----></main><app-footer _nghost-ng-c1069793686 ngh="0"><footer _ngcontent-ng-c1069793686 class="footer"><p _ngcontent-ng-c1069793686>© 2026 Mi Tienda · Todos los derechos reservados</p></footer></app-footer></app-root>
-  <link rel="modulepreload" href="chunk-7WWRJSEW.js"><script src="main-L75KZMX7.js" type="module"></script>
+    <app-root ng-version="21.2.17" ngh="6" ng-server-context="ssg"><app-navbar _nghost-ng-c1487668417 ngh="2"><mat-toolbar _ngcontent-ng-c1487668417 color="primary" class="mat-toolbar main-toolbar mat-primary mat-toolbar-single-row" ngh="0"><a _ngcontent-ng-c1487668417 routerlink="/home" class="brand" href="/home" jsaction="click:;"><mat-icon _ngcontent-ng-c1487668417 role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">storefront</mat-icon> Mi Tienda </a><div _ngcontent-ng-c1487668417 class="nav-links"><button _ngcontent-ng-c1487668417 mat-button routerlink="/home" class="mdc-button mat-mdc-button-base mat-mdc-button mat-unthemed _mat-animation-noopable" mat-ripple-loader-uninitialized mat-ripple-loader-class-name="mat-mdc-button-ripple" ngh="1" jsaction="click:;"><span class="mat-mdc-button-persistent-ripple mdc-button__ripple"></span><mat-icon _ngcontent-ng-c1487668417 role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">home</mat-icon><span class="mdc-button__label"> Home </span><span class="mat-focus-indicator"></span><span class="mat-mdc-button-touch-target"></span></button><!----><button _ngcontent-ng-c1487668417 mat-button routerlink="/contacto" class="mdc-button mat-mdc-button-base mat-mdc-button mat-unthemed _mat-animation-noopable" mat-ripple-loader-uninitialized mat-ripple-loader-class-name="mat-mdc-button-ripple" ngh="1" jsaction="click:;"><span class="mat-mdc-button-persistent-ripple mdc-button__ripple"></span><mat-icon _ngcontent-ng-c1487668417 role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">email</mat-icon><span class="mdc-button__label"> Contacto </span><span class="mat-focus-indicator"></span><span class="mat-mdc-button-touch-target"></span></button></div><span _ngcontent-ng-c1487668417 class="spacer"></span><!----><button _ngcontent-ng-c1487668417 mat-raised-button routerlink="/login" class="mdc-button mat-mdc-button-base mdc-button--raised mat-mdc-raised-button mat-unthemed _mat-animation-noopable" mat-ripple-loader-uninitialized mat-ripple-loader-class-name="mat-mdc-button-ripple" ngh="1" jsaction="click:;"><span class="mat-mdc-button-persistent-ripple mdc-button__ripple"></span><mat-icon _ngcontent-ng-c1487668417 role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">login</mat-icon><span class="mdc-button__label"> Ingresar </span><span class="mat-focus-indicator"></span><span class="mat-mdc-button-touch-target"></span></button><!----></mat-toolbar></app-navbar><main><router-outlet></router-outlet><app-home _nghost-ng-c328969158 ngh="5"><div _ngcontent-ng-c328969158 class="home-container"><div _ngcontent-ng-c328969158 class="hero-section"><h1 _ngcontent-ng-c328969158>Bienvenido a nuestro Ecommerce</h1><p _ngcontent-ng-c328969158>La mejor calidad, al mejor precio.</p><div _ngcontent-ng-c328969158 class="actions"><!----><button _ngcontent-ng-c328969158 mat-flat-button color="primary" routerlink="/login" class="mdc-button mat-mdc-button-base mdc-button--unelevated mat-mdc-unelevated-button mat-primary _mat-animation-noopable" mat-ripple-loader-uninitialized mat-ripple-loader-class-name="mat-mdc-button-ripple" ngh="3" jsaction="click:;"><span class="mat-mdc-button-persistent-ripple mdc-button__ripple"></span><span class="mdc-button__label">Comenzar ahora</span><span class="mat-focus-indicator"></span><span class="mat-mdc-button-touch-target"></span></button><!----><button _ngcontent-ng-c328969158 mat-stroked-button routerlink="/productos" class="mdc-button mat-mdc-button-base mdc-button--outlined mat-mdc-outlined-button mat-unthemed _mat-animation-noopable" mat-ripple-loader-uninitialized mat-ripple-loader-class-name="mat-mdc-button-ripple" ngh="3" jsaction="click:;"><span class="mat-mdc-button-persistent-ripple mdc-button__ripple"></span><span class="mdc-button__label">Ver productos</span><span class="mat-focus-indicator"></span><span class="mat-mdc-button-touch-target"></span></button></div></div><div _ngcontent-ng-c328969158 class="featured-section"><h2 _ngcontent-ng-c328969158>Productos Destacados</h2><!----><div _ngcontent-ng-c328969158 class="carousel-container"><div _ngcontent-ng-c328969158 class="carousel-track"><mat-card _ngcontent-ng-c328969158 appearance="outlined" class="mat-mdc-card mdc-card product-card mat-mdc-card-outlined mdc-card--outlined" tabindex="0" ngh="0" jsaction="click:;"><img _ngcontent-ng-c328969158 mat-card-image class="mat-mdc-card-image mdc-card__media product-image" src="https://i.postimg.cc/HkJG00xL/Gemini-Generated-Image-4lejew4lejew4lej.png" alt="remera xs"><mat-card-header _ngcontent-ng-c328969158 class="mat-mdc-card-header" ngh="4"><div class="mat-mdc-card-header-text"><mat-card-title _ngcontent-ng-c328969158 class="mat-mdc-card-title">remera xs</mat-card-title></div></mat-card-header><mat-card-content _ngcontent-ng-c328969158 class="mat-mdc-card-content"><p _ngcontent-ng-c328969158 class="price">\$ 20,000</p></mat-card-content></mat-card><mat-card _ngcontent-ng-c328969158 appearance="outlined" class="mat-mdc-card mdc-card product-card mat-mdc-card-outlined mdc-card--outlined" tabindex="0" ngh="0" jsaction="click:;"><img _ngcontent-ng-c328969158 mat-card-image class="mat-mdc-card-image mdc-card__media product-image" src="https://i.postimg.cc/HkJG00xL/Gemini-Generated-Image-4lejew4lejew4lej.png" alt="Remera M"><mat-card-header _ngcontent-ng-c328969158 class="mat-mdc-card-header" ngh="4"><div class="mat-mdc-card-header-text"><mat-card-title _ngcontent-ng-c328969158 class="mat-mdc-card-title">Remera M</mat-card-title></div></mat-card-header><mat-card-content _ngcontent-ng-c328969158 class="mat-mdc-card-content"><p _ngcontent-ng-c328969158 class="price">\$ 25,000</p></mat-card-content></mat-card><mat-card _ngcontent-ng-c328969158 appearance="outlined" class="mat-mdc-card mdc-card product-card mat-mdc-card-outlined mdc-card--outlined" tabindex="0" ngh="0" jsaction="click:;"><img _ngcontent-ng-c328969158 mat-card-image class="mat-mdc-card-image mdc-card__media product-image" src="https://i.postimg.cc/HkJG00xL/Gemini-Generated-Image-4lejew4lejew4lej.png" alt="remera xs"><mat-card-header _ngcontent-ng-c328969158 class="mat-mdc-card-header" ngh="4"><div class="mat-mdc-card-header-text"><mat-card-title _ngcontent-ng-c328969158 class="mat-mdc-card-title">remera xs</mat-card-title></div></mat-card-header><mat-card-content _ngcontent-ng-c328969158 class="mat-mdc-card-content"><p _ngcontent-ng-c328969158 class="price">\$ 20,000</p></mat-card-content></mat-card><mat-card _ngcontent-ng-c328969158 appearance="outlined" class="mat-mdc-card mdc-card product-card mat-mdc-card-outlined mdc-card--outlined" tabindex="0" ngh="0" jsaction="click:;"><img _ngcontent-ng-c328969158 mat-card-image class="mat-mdc-card-image mdc-card__media product-image" src="https://i.postimg.cc/HkJG00xL/Gemini-Generated-Image-4lejew4lejew4lej.png" alt="Remera M"><mat-card-header _ngcontent-ng-c328969158 class="mat-mdc-card-header" ngh="4"><div class="mat-mdc-card-header-text"><mat-card-title _ngcontent-ng-c328969158 class="mat-mdc-card-title">Remera M</mat-card-title></div></mat-card-header><mat-card-content _ngcontent-ng-c328969158 class="mat-mdc-card-content"><p _ngcontent-ng-c328969158 class="price">\$ 25,000</p></mat-card-content></mat-card><!----></div></div><!----><!----></div></div></app-home><!----></main><app-footer _nghost-ng-c1069793686 ngh="0"><footer _ngcontent-ng-c1069793686 class="footer"><p _ngcontent-ng-c1069793686>© 2026 Mi Tienda · Todos los derechos reservados</p></footer></app-footer></app-root>
+  <link rel="modulepreload" href="chunk-3236S5XY.js"><script src="main-LGSW6VP5.js" type="module"></script>
 
-<script id="ng-state" type="application/json">{"__nghData__":[{},{"n":{"2":"hfn2","5":"hfn3"}},{"n":{"1":"0f","3":"2f","7":"6fn","8":"7f","9":"6fn2f","12":"11fn","13":"12f","14":"11fn2f"},"t":{"10":"t0","16":"t1","17":"t2"},"c":{"10":[],"16":[],"17":[{"i":"t2","r":1,"n":{"1":"0fn","2":"1f","3":"0fn2f"}}]}},{"n":{"3":"2f"},"t":{"10":"t3","11":"t4"},"c":{"10":[],"11":[{"i":"t4","r":1,"n":{"1":"0fn","2":"1f","3":"0fn2f"}}]}},{"c":{"2":[{"i":"c2598047589","r":1}]}}]}</script></body></html>`;
+<script id="ng-state" type="application/json">{"__nghData__":[{},{"n":{"2":"hfn2","5":"hfn3"}},{"n":{"1":"0f","3":"2f","7":"6fn","8":"7f","9":"6fn2f","12":"11fn","13":"12f","14":"11fn2f"},"t":{"10":"t0","16":"t1","17":"t2"},"c":{"10":[],"16":[],"17":[{"i":"t2","r":1,"n":{"1":"0fn","2":"1f","3":"0fn2f"}}]}},{"n":{"2":"hfn","5":"hfn2"}},{"n":{"1":"hf"}},{"t":{"7":"t3","8":"t4","14":"t5","15":"t6","16":"t8"},"c":{"7":[],"8":[{"i":"t4","r":1,"n":{"1":"0fnf"}}],"14":[],"15":[{"i":"t6","r":1,"t":{"3":"t7"},"c":{"3":[{"i":"t7","r":1,"n":{"1":"0f","3":"2f2"},"x":4}]}}],"16":[]},"n":{"10":"9fnf"}},{"c":{"2":[{"i":"c328969158","r":1}]}}]}</script></body></html>`;
