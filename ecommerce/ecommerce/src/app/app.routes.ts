@@ -11,7 +11,7 @@ export const routes: Routes = [
   { path: '', redirectTo: 'home', pathMatch: 'full' },
   { path: 'home', component: HomeComponent },
   { path: 'login', component: Login },
-  { path: 'productos', component: Productos, canActivate: [authGuard] },
+  { path: 'productos', component: Productos },
   { path: 'carrito', component: Cart, canActivate: [authGuard] },
   { path: 'ordenes', component: Orders, canActivate: [authGuard] },
   { path: 'contacto', component: Contacto },
