@@ -24,7 +24,8 @@ const USER_KEY = 'auth_user';
 export class AuthService {
   private readonly http = inject(HttpClient);
   private readonly platformId = inject(PLATFORM_ID);
-  private readonly isBrowser = isPlatformBrowser(this.platformId);
+  private readonly isBrowser =
+    isPlatformBrowser(this.platformId) && typeof localStorage !== 'undefined';
   private readonly baseUrl = `${environment.apiUrl}/auth`;
 
   private readonly _token = signal<string | null>(
